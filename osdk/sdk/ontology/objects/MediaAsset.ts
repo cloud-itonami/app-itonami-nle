@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HdrProject } from './HdrProject.js';
 import type { ImfPackage } from './ImfPackage.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +17,46 @@ import type {
 
 export namespace MediaAsset {
   export type PropertyKeys =
-    | 'codecAvailable'
+    | 'bitDepth'
+    | 'canonicalTargetId'
+    | 'codec'
     | 'containerFormat'
     | 'createdAt'
+    | 'durationSeconds'
     | 'egressPermitted'
+    | 'encoderAvailable'
     | 'entityId'
     | 'executionMode'
-    | 'fileName'
+    | 'frameRate'
     | 'governanceStatus'
-    | 'importedAt'
-    | 'sha256Integrity'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly package: $SingleLinkAccessor<ImfPackage>;
-    readonly project: $SingleLinkAccessor<HdrProject>;
+    readonly imfPackage: $SingleLinkAccessor<ImfPackage>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CodecAvailable'
+     *   display name: 'BitDepth'
      */
-    readonly codecAvailable: $PropType['boolean'] | undefined;
+    readonly bitDepth: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Codec'
+     */
+    readonly codec: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,9 +72,21 @@ export namespace MediaAsset {
     /**
      *   property status: active
      *
+     *   display name: 'DurationSeconds'
+     */
+    readonly durationSeconds: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EncoderAvailable'
+     */
+    readonly encoderAvailable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +102,9 @@ export namespace MediaAsset {
     /**
      *   property status: active
      *
-     *   display name: 'FileName'
+     *   display name: 'FrameRate'
      */
-    readonly fileName: $PropType['string'] | undefined;
+    readonly frameRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +114,15 @@ export namespace MediaAsset {
     /**
      *   property status: active
      *
-     *   display name: 'ImportedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly importedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Sha256Integrity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sha256Integrity: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface MediaAsset extends $ObjectTypeDefinition {
     strictProps: MediaAsset.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MediaAsset';
-    description: 'An imported or referenced media file (MOV, MXF OP1a, IMF App 2E) tracked by SHA-256 integrity and codec capability declarations.';
+    description: 'Source media asset record with codec capability declarations and encoder availability tracking.';
     displayName: 'Media Asset';
     icon: {
       type: 'blueprint';
@@ -148,14 +174,13 @@ export interface MediaAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      package: $ObjectMetadata.Link<ImfPackage, false>;
-      project: $ObjectMetadata.Link<HdrProject, false>;
+      imfPackage: $ObjectMetadata.Link<ImfPackage, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +189,21 @@ export interface MediaAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CodecAvailable'
+       *   display name: 'BitDepth'
        */
-      codecAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      bitDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Codec'
+       */
+      codec: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,9 +219,21 @@ export interface MediaAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DurationSeconds'
+       */
+      durationSeconds: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EncoderAvailable'
+       */
+      encoderAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,9 +249,9 @@ export interface MediaAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileName'
+       *   display name: 'FrameRate'
        */
-      fileName: $PropertyDef<'string', 'nullable', 'single'>;
+      frameRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +261,15 @@ export interface MediaAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ImportedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      importedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Sha256Integrity'
+       *   display name: 'RepositoryAnchorId'
        */
-      sha256Integrity: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

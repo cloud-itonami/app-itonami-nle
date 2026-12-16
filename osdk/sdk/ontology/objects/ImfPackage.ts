@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { HdrProject } from './HdrProject.js';
 import type { MediaAsset } from './MediaAsset.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,29 +18,47 @@ import type {
 
 export namespace ImfPackage {
   export type PropertyKeys =
-    | 'compositionRef'
+    | 'assetIdentity'
+    | 'canonicalTargetId'
+    | 'compositionReferences'
     | 'createdAt'
     | 'editRate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'integrityValidated'
+    | 'isValidated'
+    | 'ontologyVerificationState'
+    | 'profile'
+    | 'repositoryAnchorId'
+    | 'sha256Integrity'
     | 'updatedAt'
-    | 'validatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly referencedAssets: MediaAsset.ObjectSet;
+    readonly hdrProject: $SingleLinkAccessor<HdrProject>;
+    readonly mediaAssets: MediaAsset.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompositionRef'
+     *   display name: 'AssetIdentity'
      */
-    readonly compositionRef: $PropType['string'] | undefined;
+    readonly assetIdentity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompositionReferences'
+     */
+    readonly compositionReferences: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,21 +98,39 @@ export namespace ImfPackage {
     /**
      *   property status: active
      *
-     *   display name: 'IntegrityValidated'
+     *   display name: 'IsValidated'
      */
-    readonly integrityValidated: $PropType['boolean'] | undefined;
+    readonly isValidated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Profile'
+     */
+    readonly profile: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256Integrity'
+     */
+    readonly sha256Integrity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidatedAt'
-     */
-    readonly validatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +167,7 @@ export interface ImfPackage extends $ObjectTypeDefinition {
     strictProps: ImfPackage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ImfPackage';
-    description: 'An Interoperable Master Format package validated for edit rate, asset identity, SHA-256 integrity declarations, and composition references.';
+    description: 'Interoperable Master Format package record tracking edit rate, asset identity, SHA-256 integrity declarations, and composition references.';
     displayName: 'IMF Package';
     icon: {
       type: 'blueprint';
@@ -139,13 +176,14 @@ export interface ImfPackage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencedAssets: $ObjectMetadata.Link<MediaAsset, true>;
+      hdrProject: $ObjectMetadata.Link<HdrProject, false>;
+      mediaAssets: $ObjectMetadata.Link<MediaAsset, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +192,21 @@ export interface ImfPackage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompositionRef'
+       *   display name: 'AssetIdentity'
        */
-      compositionRef: $PropertyDef<'string', 'nullable', 'single'>;
+      assetIdentity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompositionReferences'
+       */
+      compositionReferences: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +246,39 @@ export interface ImfPackage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntegrityValidated'
+       *   display name: 'IsValidated'
        */
-      integrityValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Profile'
+       */
+      profile: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256Integrity'
+       */
+      sha256Integrity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidatedAt'
-       */
-      validatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

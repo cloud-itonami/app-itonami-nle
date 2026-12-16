@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateTheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    blurRadius: {
+      displayName: 'BlurRadius';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +53,11 @@ export namespace activateTheme {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
+    glassOpacity: {
+      displayName: 'GlassOpacity';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -58,6 +70,18 @@ export namespace activateTheme {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     themeName: {
       displayName: 'ThemeName';
@@ -80,9 +104,13 @@ export namespace activateTheme {
   };
 
   /**
-   * Sets a theme definition as the active visual shell, sourcing the liquid-glass CSS artifact.
+   * Activates a theme definition, regenerating the liquid-glass.css artifact from kotoba-lang/css EDN rules.
    */
   export interface Params {
+    readonly blurRadius?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly cssArtifactPath: ActionParam.PrimitiveType<'string'>;
@@ -93,11 +121,15 @@ export namespace activateTheme {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly glassOpacity?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly themeName: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +141,7 @@ export namespace activateTheme {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets a theme definition as the active visual shell, sourcing the liquid-glass CSS artifact.
+     * Activates a theme definition, regenerating the liquid-glass.css artifact from kotoba-lang/css EDN rules.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateTheme.Params,
@@ -124,20 +156,24 @@ export namespace activateTheme {
 }
 
 /**
- * Sets a theme definition as the active visual shell, sourcing the liquid-glass CSS artifact.
+ * Activates a theme definition, regenerating the liquid-glass.css artifact from kotoba-lang/css EDN rules.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} [blurRadius]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} cssArtifactPath
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
+ * @param {ActionParam.PrimitiveType<"double">} [glassOpacity]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} themeName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace activateTheme {
 export interface activateTheme extends ActionDefinition<activateTheme.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateTheme';
-    description: 'Sets a theme definition as the active visual shell, sourcing the liquid-glass CSS artifact.';
+    description: 'Activates a theme definition, regenerating the liquid-glass.css artifact from kotoba-lang/css EDN rules.';
     displayName: 'Activate Theme';
     modifiedEntities: {
       ThemeDefinition: {

@@ -1,10 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MediaAsset } from './MediaAsset.js';
+import type { ImfPackage } from './ImfPackage.js';
 import type { SplineInterval } from './SplineInterval.js';
 import type { BrowserPreviewSession } from './BrowserPreviewSession.js';
 import type { ThemeDefinition } from './ThemeDefinition.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,28 +22,45 @@ import type {
 
 export namespace HdrProject {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'configOwnership'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'inputSpace'
-    | 'masteringLuminance'
-    | 'maxCll'
+    | 'matrix'
+    | 'ontologyVerificationState'
     | 'outputPrimaries'
-    | 'projectName'
+    | 'range'
+    | 'repositoryAnchorId'
     | 'transferFunction'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assets: MediaAsset.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly imfPackages: ImfPackage.ObjectSet;
     readonly previewSessions: BrowserPreviewSession.ObjectSet;
-    readonly splines: SplineInterval.ObjectSet;
-    readonly theme: ThemeDefinition.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly splineIntervals: SplineInterval.ObjectSet;
+    readonly themeDefinition: $SingleLinkAccessor<ThemeDefinition>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfigOwnership'
+     */
+    readonly configOwnership: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +100,15 @@ export namespace HdrProject {
     /**
      *   property status: active
      *
-     *   display name: 'MasteringLuminance'
+     *   display name: 'Matrix'
      */
-    readonly masteringLuminance: $PropType['double'] | undefined;
+    readonly matrix: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxCll'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxCll: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +118,15 @@ export namespace HdrProject {
     /**
      *   property status: active
      *
-     *   display name: 'ProjectName'
+     *   display name: 'Range'
      */
-    readonly projectName: $PropType['string'] | undefined;
+    readonly range: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +175,7 @@ export interface HdrProject extends $ObjectTypeDefinition {
     strictProps: HdrProject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HdrProject';
-    description: 'A color-managed editing project with OCIO/HDR authority metadata including input space, output primaries, transfer function, and mastering-display configuration.';
+    description: 'Authoritative record of an OCIO/HDR project including config ownership, named input space, output primaries, transfer function, matrix, range, and mastering-display metadata.';
     displayName: 'HDR Project';
     icon: {
       type: 'blueprint';
@@ -159,21 +184,35 @@ export interface HdrProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assets: $ObjectMetadata.Link<MediaAsset, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      imfPackages: $ObjectMetadata.Link<ImfPackage, true>;
       previewSessions: $ObjectMetadata.Link<BrowserPreviewSession, true>;
-      splines: $ObjectMetadata.Link<SplineInterval, true>;
-      theme: $ObjectMetadata.Link<ThemeDefinition, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      splineIntervals: $ObjectMetadata.Link<SplineInterval, true>;
+      themeDefinition: $ObjectMetadata.Link<ThemeDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfigOwnership'
+       */
+      configOwnership: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,15 +252,15 @@ export interface HdrProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MasteringLuminance'
+       *   display name: 'Matrix'
        */
-      masteringLuminance: $PropertyDef<'double', 'nullable', 'single'>;
+      matrix: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxCll'
+       *   display name: 'OntologyVerificationState'
        */
-      maxCll: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +270,15 @@ export interface HdrProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProjectName'
+       *   display name: 'Range'
        */
-      projectName: $PropertyDef<'string', 'nullable', 'single'>;
+      range: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
