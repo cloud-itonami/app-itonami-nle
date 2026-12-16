@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-nle")
   (:iri-base "https://itonami.cloud/ns/kami-nle-video-editing#")
-
-  (class :kami-nle-video-editing/MediaAsset
-    (:extends [:kotoba/Resource])
-    (:implements [:kami-nle-video-editing/DomainGovernedArtifact])
-    (:primary-key :kami-nle-video-editing/entityId)
-    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/fileName :kami-nle-video-editing/containerFormat :kami-nle-video-editing/sha256Integrity :kami-nle-video-editing/codecAvailable :kami-nle-video-editing/importedAt])
-    (:invariant "PQ and HLG projects must have complete bounded mastering luminance, MaxCLL, and MaxFALL metadata or they are rejected.")
-    (:meaning "Records config ownership, named input space, output primaries, transfer, matrix, range, and mastering-display metadata for color-managed pro"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kami-nle-video-editing/HdrProject
     (:extends [:kotoba/Resource])
-    (:implements [:kami-nle-video-editing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-nle-video-editing/entityId)
-    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/projectName :kami-nle-video-editing/inputSpace :kami-nle-video-editing/outputPrimaries :kami-nle-video-editing/transferFunction :kami-nle-video-editing/masteringLuminance :kami-nle-video-editing/maxCll])
-    (:invariant "Unavailable codecs are shown as unavailable and are never substituted with alternatives.")
-    (:meaning "Declares exact external encoder capabilities for MOV, MXF OP1a, and IMF App 2E profiles."))
-
-  (class :kami-nle-video-editing/SplineInterval
-    (:extends [:kotoba/Resource])
-    (:implements [:kami-nle-video-editing/DomainGovernedArtifact])
-    (:primary-key :kami-nle-video-editing/entityId)
-    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/handle1X :kami-nle-video-editing/handle1Y :kami-nle-video-editing/handle2X :kami-nle-video-editing/handle2Y :kami-nle-video-editing/x1Bounded :kami-nle-video-editing/lastEditedAt])
-    (:invariant "Canvas coordinates are mapped into bounded timing/value coordinates; x1 must always be less than or equal to x2.")
-    (:meaning "Enforces the x1 <= x2 ordering invariant on cubic Bézier control handles during pointer-driven edits."))
-
-  (class :kami-nle-video-editing/BrowserPreviewSession
-    (:extends [:kotoba/Resource])
-    (:implements [:kami-nle-video-editing/DomainGovernedArtifact])
-    (:primary-key :kami-nle-video-editing/entityId)
-    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/canvasMode :kami-nle-video-editing/isCertified :kami-nle-video-editing/startedAt :kami-nle-video-editing/endedAt])
-    (:invariant "isCertified is always false; no browser preview session may claim certification status.")
-    (:meaning "Establishes that browser preview is an SDR canvas simulation and explicitly not a reference HDR monitor or certified encoder."))
+    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/configOwnership :kami-nle-video-editing/inputSpace :kami-nle-video-editing/outputPrimaries :kami-nle-video-editing/transferFunction :kami-nle-video-editing/matrix :kami-nle-video-editing/range])
+    (:invariant "PQ and HLG projects must carry complete bounded mastering luminance, MaxCLL, and MaxFALL metadata or they are rejected.")
+    (:meaning "governance"))
 
   (class :kami-nle-video-editing/ImfPackage
     (:extends [:kotoba/Resource])
-    (:implements [:kami-nle-video-editing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-nle-video-editing/entityId)
-    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/editRate :kami-nle-video-editing/compositionRef :kami-nle-video-editing/integrityValidated :kami-nle-video-editing/validatedAt])
-    (:invariant "Theme changes must not alter media or render state; the two concerns remain fully decoupled.")
-    (:meaning "Keeps media/render state independent from the visual material defined by the liquid-glass CSS artifact."))
+    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/editRate :kami-nle-video-editing/assetIdentity :kami-nle-video-editing/sha256Integrity :kami-nle-video-editing/compositionReferences :kami-nle-video-editing/profile :kami-nle-video-editing/isValidated])
+    (:invariant "IMF package validation must confirm edit rate, asset identity, SHA-256 integrity declarations, and composition references before admission.")
+    (:meaning "validation"))
+
+  (class :kami-nle-video-editing/MediaAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-nle-video-editing/entityId)
+    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/containerFormat :kami-nle-video-editing/codec :kami-nle-video-editing/encoderAvailable :kami-nle-video-editing/durationSeconds :kami-nle-video-editing/frameRate :kami-nle-video-editing/bitDepth])
+    (:invariant "MOV, MXF OP1a, and IMF App 2E profiles declare exact external encoder capabilities; unavailable codecs are shown as unavailable and never su")
+    (:meaning "declaration"))
+
+  (class :kami-nle-video-editing/SplineInterval
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-nle-video-editing/entityId)
+    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/bezierPath :kami-nle-video-editing/handleStartX :kami-nle-video-editing/handleStartY :kami-nle-video-editing/handleEndX :kami-nle-video-editing/handleEndY :kami-nle-video-editing/isEdited])
+    (:invariant "Browser preview remains SDR canvas simulation and is never a reference HDR monitor or certified encoder.")
+    (:meaning "constraint"))
+
+  (class :kami-nle-video-editing/BrowserPreviewSession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-nle-video-editing/entityId)
+    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/canvasMode :kami-nle-video-editing/isActive :kami-nle-video-editing/resolutionWidth :kami-nle-video-editing/resolutionHeight :kami-nle-video-editing/startedAt :kami-nle-video-editing/endedAt])
+    (:invariant "Pointer edits select the nearest control handle and map canvas coordinates into bounded spline parameter space.")
+    (:meaning "interaction"))
 
   (class :kami-nle-video-editing/ThemeDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:kami-nle-video-editing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-nle-video-editing/entityId)
-    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/themeName :kami-nle-video-editing/cssArtifactPath :kami-nle-video-editing/isActive :kami-nle-video-editing/generatedAt])
+    (:required [:kami-nle-video-editing/entityId :kami-nle-video-editing/themeName :kami-nle-video-editing/cssArtifactPath :kami-nle-video-editing/isActive :kami-nle-video-editing/glassOpacity :kami-nle-video-editing/blurRadius])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A visual theme definition sourced from the generated liquid-glass CSS artifact, keeping media/render state independent from visual material."))
+    (:meaning "Visual theme definition record governing the liquid-glass UI artifact generation from kotoba-lang/css EDN rules."))
 
-  (relation :kami-nle-video-editing/projectContainsAsset
+  (relation :kami-nle-video-editing/hdrProjectContainsImfPackage
     (:from :kami-nle-video-editing/HdrProject)
-    (:to :kami-nle-video-editing/MediaAsset)
+    (:to :kami-nle-video-editing/ImfPackage)
     (:foreign-key :kami-nle-video-editing/entityId))
 
-  (relation :kami-nle-video-editing/projectHasSpline
-    (:from :kami-nle-video-editing/HdrProject)
-    (:to :kami-nle-video-editing/SplineInterval)
-    (:foreign-key :kami-nle-video-editing/entityId))
-
-  (relation :kami-nle-video-editing/projectPreviewedInSession
-    (:from :kami-nle-video-editing/HdrProject)
-    (:to :kami-nle-video-editing/BrowserPreviewSession)
-    (:foreign-key :kami-nle-video-editing/entityId))
-
-  (relation :kami-nle-video-editing/packageReferencesAsset
+  (relation :kami-nle-video-editing/imfPackageReferencesMediaAsset
     (:from :kami-nle-video-editing/ImfPackage)
     (:to :kami-nle-video-editing/MediaAsset)
     (:foreign-key :kami-nle-video-editing/entityId))
 
-  (relation :kami-nle-video-editing/projectUsesTheme
+  (relation :kami-nle-video-editing/hdrProjectHasSplineInterval
     (:from :kami-nle-video-editing/HdrProject)
-    (:to :kami-nle-video-editing/ThemeDefinition)
+    (:to :kami-nle-video-editing/SplineInterval)
     (:foreign-key :kami-nle-video-editing/entityId))
 
-  (action :kami-nle-video-editing/validate-imf-package
-    (:target :kami-nle-video-editing/ImfPackage)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Runs edit rate, asset identity, SHA-256 integrity declaration, and composition reference checks on an IMF package."))
+  (relation :kami-nle-video-editing/hdrProjectHasPreviewSession
+    (:from :kami-nle-video-editing/HdrProject)
+    (:to :kami-nle-video-editing/BrowserPreviewSession)
+    (:foreign-key :kami-nle-video-editing/entityId))
+
+  (relation :kami-nle-video-editing/themeDefinitionAppliesToProject
+    (:from :kami-nle-video-editing/ThemeDefinition)
+    (:to :kami-nle-video-editing/HdrProject)
+    (:foreign-key :kami-nle-video-editing/entityId))
+
+  (cross-relation :kami-nle-video-editing/kamiNleVideoEditingToRepositoryAnchor
+    (:from :kami-nle-video-editing/HdrProject)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kami-nle-video-editing/repositoryAnchorId))
+
+  (cross-relation :kami-nle-video-editing/kamiNleVideoEditingToCanonicalParent
+    (:from :kami-nle-video-editing/HdrProject)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kami-nle-video-editing/canonicalTargetId))
 
   (action :kami-nle-video-editing/reject-hdr-project
     (:target :kami-nle-video-editing/HdrProject)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Rejects a PQ or HLG project when bounded mastering luminance, MaxCLL, or MaxFALL metadata is incomplete."))
+    (:meaning "Rejects an HDR project when PQ/HLG transfer lacks bounded mastering luminance, MaxCLL, or MaxFALL metadata."))
+
+  (action :kami-nle-video-editing/validate-imf-package
+    (:target :kami-nle-video-editing/ImfPackage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs IMF package validation checking edit rate, asset identity, SHA-256 integrity declarations, and composition references."))
 
   (action :kami-nle-video-editing/commit-spline-edit
     (:target :kami-nle-video-editing/SplineInterval)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Commits a pointer-driven handle edit, mapping canvas coordinates into bounded timing/value coordinates while preserving x1 <= x2."))
+    (:meaning "Commits a pointer-driven spline edit by selecting the nearest control handle and mapping canvas coordinates into bounded values."))
 
   (action :kami-nle-video-editing/start-browser-preview
     (:target :kami-nle-video-editing/BrowserPreviewSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Launches an SDR canvas simulation session for the current project, explicitly flagged as non-certified."))
+    (:meaning "Launches a new SDR canvas simulation preview session for the associated HDR project."))
 
   (action :kami-nle-video-editing/activate-theme
     (:target :kami-nle-video-editing/ThemeDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets a theme definition as the active visual shell, sourcing the liquid-glass CSS artifact."))
+    (:meaning "Activates a theme definition, regenerating the liquid-glass.css artifact from kotoba-lang/css EDN rules."))
 
 )

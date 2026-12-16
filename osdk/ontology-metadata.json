@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-theme": {
       "apiName": "activate-theme",
-      "description": "Sets a theme definition as the active visual shell, sourcing the liquid-glass CSS artifact.",
+      "description": "Activates a theme definition, regenerating the liquid-glass.css artifact from kotoba-lang/css EDN rules.",
       "displayName": "Activate Theme",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "blurRadius": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BlurRadius",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -74,12 +92,12 @@
             }
           }
         },
-        "generatedAt": {
+        "glassOpacity": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "GeneratedAt",
+          "displayName": "GlassOpacity",
           "required": false,
           "typeClasses": []
         },
@@ -127,6 +145,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "themeName": {
           "dataType": {
             "type": "string"
@@ -160,7 +196,7 @@
     },
     "commit-spline-edit": {
       "apiName": "commit-spline-edit",
-      "description": "Commits a pointer-driven handle edit, mapping canvas coordinates into bounded timing/value coordinates while preserving x1 <= x2.",
+      "description": "Commits a pointer-driven spline edit by selecting the nearest control handle and mapping canvas coordinates into bounded values.",
       "displayName": "Commit Spline Edit",
       "operations": [
         {
@@ -169,6 +205,24 @@
         }
       ],
       "parameters": {
+        "bezierPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BezierPath",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -258,48 +312,66 @@
             }
           }
         },
-        "handle1X": {
+        "handleEndX": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "Handle1X",
-          "required": true,
-          "typeClasses": []
-        },
-        "handle1Y": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Handle1Y",
-          "required": true,
-          "typeClasses": []
-        },
-        "handle2X": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Handle2X",
-          "required": true,
-          "typeClasses": []
-        },
-        "handle2Y": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Handle2Y",
+          "displayName": "HandleEndX",
           "required": false,
           "typeClasses": []
         },
-        "lastEditedAt": {
+        "handleEndY": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "LastEditedAt",
+          "displayName": "HandleEndY",
+          "required": false,
+          "typeClasses": []
+        },
+        "handleStartX": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HandleStartX",
+          "required": true,
+          "typeClasses": []
+        },
+        "handleStartY": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HandleStartY",
+          "required": true,
+          "typeClasses": []
+        },
+        "isEdited": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsEdited",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -320,15 +392,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "x1Bounded": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "X1Bounded",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.commit-spline-edit",
@@ -336,7 +399,7 @@
     },
     "reject-hdr-project": {
       "apiName": "reject-hdr-project",
-      "description": "Rejects a PQ or HLG project when bounded mastering luminance, MaxCLL, or MaxFALL metadata is incomplete.",
+      "description": "Rejects an HDR project when PQ/HLG transfer lacks bounded mastering luminance, MaxCLL, or MaxFALL metadata.",
       "displayName": "Reject HDR Project",
       "operations": [
         {
@@ -345,6 +408,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "configOwnership": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConfigOwnership",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,21 +524,21 @@
           "required": true,
           "typeClasses": []
         },
-        "masteringLuminance": {
+        "matrix": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MasteringLuminance",
+          "displayName": "Matrix",
           "required": false,
           "typeClasses": []
         },
-        "maxCll": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MaxCll",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -470,13 +551,22 @@
           "required": true,
           "typeClasses": []
         },
-        "projectName": {
+        "range": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProjectName",
-          "required": true,
+          "displayName": "Range",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "transferFunction": {
@@ -512,7 +602,7 @@
     },
     "start-browser-preview": {
       "apiName": "start-browser-preview",
-      "description": "Launches an SDR canvas simulation session for the current project, explicitly flagged as non-certified.",
+      "description": "Launches a new SDR canvas simulation preview session for the associated HDR project.",
       "displayName": "Start Browser Preview",
       "operations": [
         {
@@ -521,6 +611,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "canvasMode": {
           "dataType": {
             "type": "string"
@@ -628,12 +727,48 @@
             }
           }
         },
-        "isCertified": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCertified",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolutionHeight": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ResolutionHeight",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolutionWidth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ResolutionWidth",
           "required": true,
           "typeClasses": []
         },
@@ -643,7 +778,7 @@
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +805,7 @@
     },
     "validate-imf-package": {
       "apiName": "validate-imf-package",
-      "description": "Runs edit rate, asset identity, SHA-256 integrity declaration, and composition reference checks on an IMF package.",
+      "description": "Runs IMF package validation checking edit rate, asset identity, SHA-256 integrity declarations, and composition references.",
       "displayName": "Validate IMF Package",
       "operations": [
         {
@@ -679,13 +814,31 @@
         }
       ],
       "parameters": {
-        "compositionRef": {
+        "assetIdentity": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CompositionRef",
+          "displayName": "AssetIdentity",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "compositionReferences": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CompositionReferences",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -786,12 +939,48 @@
             }
           }
         },
-        "integrityValidated": {
+        "isValidated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IntegrityValidated",
+          "displayName": "IsValidated",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "profile": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Profile",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sha256Integrity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Sha256Integrity",
           "required": true,
           "typeClasses": []
         },
@@ -801,15 +990,6 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ValidatedAt",
           "required": false,
           "typeClasses": []
         },
@@ -829,117 +1009,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-nle under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BrowserPreviewSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,11 +1120,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "project",
+          "apiName": "hdrProject",
           "cardinality": "ONE",
-          "displayName": "project",
+          "displayName": "hdrProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HdrProject.project-previewed-in-session.BrowserPreviewSession",
+          "linkTypeRid": "ri.HdrProject.hdr-project-has-preview-session.BrowserPreviewSession",
           "objectTypeApiName": "HdrProject",
           "status": "ACTIVE"
         }
@@ -961,7 +1133,7 @@
         "aliases": [],
         "apiName": "BrowserPreviewSession",
         "datasources": [],
-        "description": "A browser-based SDR canvas simulation session that is explicitly not a reference HDR monitor or certified encoder.",
+        "description": "Browser preview session record tracking SDR canvas simulation state; explicitly not a reference HDR monitor or certified encoder.",
         "displayName": "Browser Preview Session",
         "icon": {
           "color": "#2D72D2",
@@ -971,6 +1143,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrowserPreviewSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "canvasMode": {
             "dataType": {
               "type": "string"
@@ -1055,12 +1239,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCertified": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCertified",
-            "rid": "ri.BrowserPreviewSession.isCertified",
+            "displayName": "IsActive",
+            "rid": "ri.BrowserPreviewSession.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrowserPreviewSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrowserPreviewSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolutionHeight": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResolutionHeight",
+            "rid": "ri.BrowserPreviewSession.resolutionHeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolutionWidth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResolutionWidth",
+            "rid": "ri.BrowserPreviewSession.resolutionWidth",
             "status": {
               "type": "active"
             },
@@ -1113,7 +1345,7 @@
     "HdrProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1122,18 +1354,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "assets",
+          "apiName": "imfPackages",
           "cardinality": "MANY",
-          "displayName": "assets",
-          "linkTypeRid": "ri.HdrProject.project-contains-asset.MediaAsset",
-          "objectTypeApiName": "MediaAsset",
+          "displayName": "imfPackages",
+          "linkTypeRid": "ri.HdrProject.hdr-project-contains-imf-package.ImfPackage",
+          "objectTypeApiName": "ImfPackage",
           "status": "ACTIVE"
         },
         {
-          "apiName": "splines",
+          "apiName": "splineIntervals",
           "cardinality": "MANY",
-          "displayName": "splines",
-          "linkTypeRid": "ri.HdrProject.project-has-spline.SplineInterval",
+          "displayName": "splineIntervals",
+          "linkTypeRid": "ri.HdrProject.hdr-project-has-spline-interval.SplineInterval",
           "objectTypeApiName": "SplineInterval",
           "status": "ACTIVE"
         },
@@ -1141,16 +1373,35 @@
           "apiName": "previewSessions",
           "cardinality": "MANY",
           "displayName": "previewSessions",
-          "linkTypeRid": "ri.HdrProject.project-previewed-in-session.BrowserPreviewSession",
+          "linkTypeRid": "ri.HdrProject.hdr-project-has-preview-session.BrowserPreviewSession",
           "objectTypeApiName": "BrowserPreviewSession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "theme",
-          "cardinality": "MANY",
-          "displayName": "theme",
-          "linkTypeRid": "ri.HdrProject.project-uses-theme.ThemeDefinition",
+          "apiName": "themeDefinition",
+          "cardinality": "ONE",
+          "displayName": "themeDefinition",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ThemeDefinition.theme-definition-applies-to-project.HdrProject",
           "objectTypeApiName": "ThemeDefinition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-nle-video-editing-to-repository-anchor.HdrProject",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-nle-video-editing-to-canonical-parent.HdrProject",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1158,7 +1409,7 @@
         "aliases": [],
         "apiName": "HdrProject",
         "datasources": [],
-        "description": "A color-managed editing project with OCIO/HDR authority metadata including input space, output primaries, transfer function, and mastering-display configuration.",
+        "description": "Authoritative record of an OCIO/HDR project including config ownership, named input space, output primaries, transfer function, matrix, range, and mastering-display metadata.",
         "displayName": "HDR Project",
         "icon": {
           "color": "#2D72D2",
@@ -1168,6 +1419,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HdrProject.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "configOwnership": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConfigOwnership",
+            "rid": "ri.HdrProject.configOwnership",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1240,24 +1515,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "masteringLuminance": {
+          "matrix": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MasteringLuminance",
-            "rid": "ri.HdrProject.masteringLuminance",
+            "displayName": "Matrix",
+            "rid": "ri.HdrProject.matrix",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxCll": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MaxCll",
-            "rid": "ri.HdrProject.maxCll",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HdrProject.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1276,12 +1551,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "projectName": {
+          "range": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProjectName",
-            "rid": "ri.HdrProject.projectName",
+            "displayName": "Range",
+            "rid": "ri.HdrProject.range",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HdrProject.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1334,7 +1621,7 @@
     "ImfPackage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1343,10 +1630,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "referencedAssets",
+          "apiName": "hdrProject",
+          "cardinality": "ONE",
+          "displayName": "hdrProject",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HdrProject.hdr-project-contains-imf-package.ImfPackage",
+          "objectTypeApiName": "HdrProject",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "mediaAssets",
           "cardinality": "MANY",
-          "displayName": "referencedAssets",
-          "linkTypeRid": "ri.ImfPackage.package-references-asset.MediaAsset",
+          "displayName": "mediaAssets",
+          "linkTypeRid": "ri.ImfPackage.imf-package-references-media-asset.MediaAsset",
           "objectTypeApiName": "MediaAsset",
           "status": "ACTIVE"
         }
@@ -1355,7 +1651,7 @@
         "aliases": [],
         "apiName": "ImfPackage",
         "datasources": [],
-        "description": "An Interoperable Master Format package validated for edit rate, asset identity, SHA-256 integrity declarations, and composition references.",
+        "description": "Interoperable Master Format package record tracking edit rate, asset identity, SHA-256 integrity declarations, and composition references.",
         "displayName": "IMF Package",
         "icon": {
           "color": "#2D72D2",
@@ -1365,12 +1661,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "compositionRef": {
+          "assetIdentity": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CompositionRef",
-            "rid": "ri.ImfPackage.compositionRef",
+            "displayName": "AssetIdentity",
+            "rid": "ri.ImfPackage.assetIdentity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ImfPackage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compositionReferences": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CompositionReferences",
+            "rid": "ri.ImfPackage.compositionReferences",
             "status": {
               "type": "active"
             },
@@ -1449,12 +1769,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "integrityValidated": {
+          "isValidated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IntegrityValidated",
-            "rid": "ri.ImfPackage.integrityValidated",
+            "displayName": "IsValidated",
+            "rid": "ri.ImfPackage.isValidated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ImfPackage.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "profile": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Profile",
+            "rid": "ri.ImfPackage.profile",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ImfPackage.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sha256Integrity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Sha256Integrity",
+            "rid": "ri.ImfPackage.sha256Integrity",
             "status": {
               "type": "active"
             },
@@ -1467,18 +1835,6 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.ImfPackage.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ValidatedAt",
-            "rid": "ri.ImfPackage.validatedAt",
             "status": {
               "type": "active"
             },
@@ -1507,7 +1863,7 @@
     "MediaAsset": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1516,20 +1872,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "project",
+          "apiName": "imfPackage",
           "cardinality": "ONE",
-          "displayName": "project",
+          "displayName": "imfPackage",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HdrProject.project-contains-asset.MediaAsset",
-          "objectTypeApiName": "HdrProject",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "package",
-          "cardinality": "ONE",
-          "displayName": "package",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ImfPackage.package-references-asset.MediaAsset",
+          "linkTypeRid": "ri.ImfPackage.imf-package-references-media-asset.MediaAsset",
           "objectTypeApiName": "ImfPackage",
           "status": "ACTIVE"
         }
@@ -1538,7 +1885,7 @@
         "aliases": [],
         "apiName": "MediaAsset",
         "datasources": [],
-        "description": "An imported or referenced media file (MOV, MXF OP1a, IMF App 2E) tracked by SHA-256 integrity and codec capability declarations.",
+        "description": "Source media asset record with codec capability declarations and encoder availability tracking.",
         "displayName": "Media Asset",
         "icon": {
           "color": "#2D72D2",
@@ -1548,12 +1895,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "codecAvailable": {
+          "bitDepth": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "CodecAvailable",
-            "rid": "ri.MediaAsset.codecAvailable",
+            "displayName": "BitDepth",
+            "rid": "ri.MediaAsset.bitDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MediaAsset.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codec": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Codec",
+            "rid": "ri.MediaAsset.codec",
             "status": {
               "type": "active"
             },
@@ -1584,12 +1955,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "durationSeconds": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DurationSeconds",
+            "rid": "ri.MediaAsset.durationSeconds",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.MediaAsset.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "encoderAvailable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EncoderAvailable",
+            "rid": "ri.MediaAsset.encoderAvailable",
             "status": {
               "type": "active"
             },
@@ -1620,12 +2015,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fileName": {
+          "frameRate": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "FileName",
-            "rid": "ri.MediaAsset.fileName",
+            "displayName": "FrameRate",
+            "rid": "ri.MediaAsset.frameRate",
             "status": {
               "type": "active"
             },
@@ -1644,24 +2039,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "importedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ImportedAt",
-            "rid": "ri.MediaAsset.importedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MediaAsset.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sha256Integrity": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Sha256Integrity",
-            "rid": "ri.MediaAsset.sha256Integrity",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MediaAsset.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1702,7 +2097,7 @@
     "SplineInterval": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1711,11 +2106,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "project",
+          "apiName": "hdrProject",
           "cardinality": "ONE",
-          "displayName": "project",
+          "displayName": "hdrProject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HdrProject.project-has-spline.SplineInterval",
+          "linkTypeRid": "ri.HdrProject.hdr-project-has-spline-interval.SplineInterval",
           "objectTypeApiName": "HdrProject",
           "status": "ACTIVE"
         }
@@ -1724,7 +2119,7 @@
         "aliases": [],
         "apiName": "SplineInterval",
         "datasources": [],
-        "description": "A cubic Bézier timing/value curve interval with two control handles, authored through the accessible SVG curve canvas.",
+        "description": "Spline editing interval record containing authored cubic Bézier path data and control handle coordinates.",
         "displayName": "Spline Interval",
         "icon": {
           "color": "#2D72D2",
@@ -1734,6 +2129,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "bezierPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BezierPath",
+            "rid": "ri.SplineInterval.bezierPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SplineInterval.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1794,60 +2213,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handle1X": {
+          "handleEndX": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "Handle1X",
-            "rid": "ri.SplineInterval.handle1X",
+            "displayName": "HandleEndX",
+            "rid": "ri.SplineInterval.handleEndX",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handle1Y": {
+          "handleEndY": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "Handle1Y",
-            "rid": "ri.SplineInterval.handle1Y",
+            "displayName": "HandleEndY",
+            "rid": "ri.SplineInterval.handleEndY",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handle2X": {
+          "handleStartX": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "Handle2X",
-            "rid": "ri.SplineInterval.handle2X",
+            "displayName": "HandleStartX",
+            "rid": "ri.SplineInterval.handleStartX",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handle2Y": {
+          "handleStartY": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "Handle2Y",
-            "rid": "ri.SplineInterval.handle2Y",
+            "displayName": "HandleStartY",
+            "rid": "ri.SplineInterval.handleStartY",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEditedAt": {
+          "isEdited": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastEditedAt",
-            "rid": "ri.SplineInterval.lastEditedAt",
+            "displayName": "IsEdited",
+            "rid": "ri.SplineInterval.isEdited",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SplineInterval.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SplineInterval.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1877,18 +2320,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "x1Bounded": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "X1Bounded",
-            "rid": "ri.SplineInterval.x1Bounded",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SplineInterval",
@@ -1900,7 +2331,7 @@
     "ThemeDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1909,11 +2340,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "projects",
-          "cardinality": "ONE",
-          "displayName": "projects",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HdrProject.project-uses-theme.ThemeDefinition",
+          "apiName": "hdrProjects",
+          "cardinality": "MANY",
+          "displayName": "hdrProjects",
+          "linkTypeRid": "ri.ThemeDefinition.theme-definition-applies-to-project.HdrProject",
           "objectTypeApiName": "HdrProject",
           "status": "ACTIVE"
         }
@@ -1922,7 +2352,7 @@
         "aliases": [],
         "apiName": "ThemeDefinition",
         "datasources": [],
-        "description": "A visual theme definition sourced from the generated liquid-glass CSS artifact, keeping media/render state independent from visual material.",
+        "description": "Visual theme definition record governing the liquid-glass UI artifact generation from kotoba-lang/css EDN rules.",
         "displayName": "Theme Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1932,6 +2362,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "blurRadius": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BlurRadius",
+            "rid": "ri.ThemeDefinition.blurRadius",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ThemeDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1992,12 +2446,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
+          "glassOpacity": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "GeneratedAt",
-            "rid": "ri.ThemeDefinition.generatedAt",
+            "displayName": "GlassOpacity",
+            "rid": "ri.ThemeDefinition.glassOpacity",
             "status": {
               "type": "active"
             },
@@ -2022,6 +2476,30 @@
             },
             "displayName": "IsActive",
             "rid": "ri.ThemeDefinition.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ThemeDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ThemeDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2070,54 +2548,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiNleVideoEditingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kamiNleVideoEditingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-nle-video-editing-to-repository-anchor.HdrProject",
+          "objectTypeApiName": "HdrProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiNleVideoEditingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kamiNleVideoEditingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-nle-video-editing-to-canonical-parent.HdrProject",
+          "objectTypeApiName": "HdrProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiNle",
-    "description": "Domain ontology for the KAMI non-linear video editor covering media assets, color-managed HDR projects, spline timing curves, and browser preview sessions.",
+    "description": "Domain ontology for the KAMI non-linear video editor covering HDR project authority, IMF package validation, media assets, spline editing, browser preview sessions, and theme definitions.",
     "displayName": "KAMI NLE Video Editing Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-nle-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

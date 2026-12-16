@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace startBrowserPreview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     canvasMode: {
       displayName: 'CanvasMode';
       multiplicity: false;
@@ -53,16 +59,40 @@ export namespace startBrowserPreview {
       nullable: false;
       type: 'string';
     };
-    isCertified: {
-      displayName: 'IsCertified';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolutionHeight: {
+      displayName: 'ResolutionHeight';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    resolutionWidth: {
+      displayName: 'ResolutionWidth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     startedAt: {
       displayName: 'StartedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     updatedAt: {
@@ -80,9 +110,11 @@ export namespace startBrowserPreview {
   };
 
   /**
-   * Launches an SDR canvas simulation session for the current project, explicitly flagged as non-certified.
+   * Launches a new SDR canvas simulation preview session for the associated HDR project.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly canvasMode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -97,9 +129,17 @@ export namespace startBrowserPreview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCertified: ActionParam.PrimitiveType<'boolean'>;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolutionHeight?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly resolutionWidth: ActionParam.PrimitiveType<'integer'>;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace startBrowserPreview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Launches an SDR canvas simulation session for the current project, explicitly flagged as non-certified.
+     * Launches a new SDR canvas simulation preview session for the associated HDR project.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: startBrowserPreview.Params,
@@ -124,12 +164,13 @@ export namespace startBrowserPreview {
 }
 
 /**
- * Launches an SDR canvas simulation session for the current project, explicitly flagged as non-certified.
+ * Launches a new SDR canvas simulation preview session for the associated HDR project.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} canvasMode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -137,15 +178,19 @@ export namespace startBrowserPreview {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isCertified
- * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [resolutionHeight]
+ * @param {ActionParam.PrimitiveType<"integer">} resolutionWidth
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface startBrowserPreview extends ActionDefinition<startBrowserPreview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'startBrowserPreview';
-    description: 'Launches an SDR canvas simulation session for the current project, explicitly flagged as non-certified.';
+    description: 'Launches a new SDR canvas simulation preview session for the associated HDR project.';
     displayName: 'Start Browser Preview';
     modifiedEntities: {
       BrowserPreviewSession: {

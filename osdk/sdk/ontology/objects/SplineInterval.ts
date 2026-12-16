@@ -17,25 +17,40 @@ import type {
 
 export namespace SplineInterval {
   export type PropertyKeys =
+    | 'bezierPath'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'handle1X'
-    | 'handle1Y'
-    | 'handle2X'
-    | 'handle2Y'
-    | 'lastEditedAt'
+    | 'handleEndX'
+    | 'handleEndY'
+    | 'handleStartX'
+    | 'handleStartY'
+    | 'isEdited'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'x1Bounded';
+    | 'validationDigest';
 
   export interface Links {
-    readonly project: $SingleLinkAccessor<HdrProject>;
+    readonly hdrProject: $SingleLinkAccessor<HdrProject>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BezierPath'
+     */
+    readonly bezierPath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,33 +84,45 @@ export namespace SplineInterval {
     /**
      *   property status: active
      *
-     *   display name: 'Handle1X'
+     *   display name: 'HandleEndX'
      */
-    readonly handle1X: $PropType['double'] | undefined;
+    readonly handleEndX: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Handle1Y'
+     *   display name: 'HandleEndY'
      */
-    readonly handle1Y: $PropType['double'] | undefined;
+    readonly handleEndY: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Handle2X'
+     *   display name: 'HandleStartX'
      */
-    readonly handle2X: $PropType['double'] | undefined;
+    readonly handleStartX: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Handle2Y'
+     *   display name: 'HandleStartY'
      */
-    readonly handle2Y: $PropType['double'] | undefined;
+    readonly handleStartY: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEditedAt'
+     *   display name: 'IsEdited'
      */
-    readonly lastEditedAt: $PropType['timestamp'] | undefined;
+    readonly isEdited: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +135,6 @@ export namespace SplineInterval {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'X1Bounded'
-     */
-    readonly x1Bounded: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +165,7 @@ export interface SplineInterval extends $ObjectTypeDefinition {
     strictProps: SplineInterval.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SplineInterval';
-    description: 'A cubic Bézier timing/value curve interval with two control handles, authored through the accessible SVG curve canvas.';
+    description: 'Spline editing interval record containing authored cubic Bézier path data and control handle coordinates.';
     displayName: 'Spline Interval';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,30 @@ export interface SplineInterval extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      project: $ObjectMetadata.Link<HdrProject, false>;
+      hdrProject: $ObjectMetadata.Link<HdrProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BezierPath'
+       */
+      bezierPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +231,45 @@ export interface SplineInterval extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Handle1X'
+       *   display name: 'HandleEndX'
        */
-      handle1X: $PropertyDef<'double', 'nullable', 'single'>;
+      handleEndX: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Handle1Y'
+       *   display name: 'HandleEndY'
        */
-      handle1Y: $PropertyDef<'double', 'nullable', 'single'>;
+      handleEndY: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Handle2X'
+       *   display name: 'HandleStartX'
        */
-      handle2X: $PropertyDef<'double', 'nullable', 'single'>;
+      handleStartX: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Handle2Y'
+       *   display name: 'HandleStartY'
        */
-      handle2Y: $PropertyDef<'double', 'nullable', 'single'>;
+      handleStartY: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEditedAt'
+       *   display name: 'IsEdited'
        */
-      lastEditedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isEdited: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,12 +282,6 @@ export interface SplineInterval extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'X1Bounded'
-       */
-      x1Bounded: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.SplineInterval';
     status: 'ACTIVE';

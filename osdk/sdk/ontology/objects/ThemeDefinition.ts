@@ -17,23 +17,39 @@ import type {
 
 export namespace ThemeDefinition {
   export type PropertyKeys =
+    | 'blurRadius'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'cssArtifactPath'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
+    | 'glassOpacity'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'themeName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly projects: $SingleLinkAccessor<HdrProject>;
+    readonly hdrProjects: HdrProject.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BlurRadius'
+     */
+    readonly blurRadius: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +83,9 @@ export namespace ThemeDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
+     *   display name: 'GlassOpacity'
      */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
+    readonly glassOpacity: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -82,6 +98,18 @@ export namespace ThemeDefinition {
      *   display name: 'IsActive'
      */
     readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface ThemeDefinition extends $ObjectTypeDefinition {
     strictProps: ThemeDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ThemeDefinition';
-    description: 'A visual theme definition sourced from the generated liquid-glass CSS artifact, keeping media/render state independent from visual material.';
+    description: 'Visual theme definition record governing the liquid-glass UI artifact generation from kotoba-lang/css EDN rules.';
     displayName: 'Theme Definition';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,30 @@ export interface ThemeDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      projects: $ObjectMetadata.Link<HdrProject, false>;
+      hdrProjects: $ObjectMetadata.Link<HdrProject, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BlurRadius'
+       */
+      blurRadius: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +224,9 @@ export interface ThemeDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
+       *   display name: 'GlassOpacity'
        */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      glassOpacity: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,6 +239,18 @@ export interface ThemeDefinition extends $ObjectTypeDefinition {
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

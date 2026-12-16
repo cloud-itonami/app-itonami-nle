@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rejectHdrProject {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    configOwnership: {
+      displayName: 'ConfigOwnership';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,17 +59,17 @@ export namespace rejectHdrProject {
       nullable: false;
       type: 'string';
     };
-    masteringLuminance: {
-      displayName: 'MasteringLuminance';
+    matrix: {
+      displayName: 'Matrix';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    maxCll: {
-      displayName: 'MaxCll';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     outputPrimaries: {
       displayName: 'OutputPrimaries';
@@ -65,10 +77,16 @@ export namespace rejectHdrProject {
       nullable: false;
       type: 'string';
     };
-    projectName: {
-      displayName: 'ProjectName';
+    range: {
+      displayName: 'Range';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     transferFunction: {
@@ -92,9 +110,13 @@ export namespace rejectHdrProject {
   };
 
   /**
-   * Rejects a PQ or HLG project when bounded mastering luminance, MaxCLL, or MaxFALL metadata is incomplete.
+   * Rejects an HDR project when PQ/HLG transfer lacks bounded mastering luminance, MaxCLL, or MaxFALL metadata.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly configOwnership: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -107,13 +129,15 @@ export namespace rejectHdrProject {
 
     readonly inputSpace: ActionParam.PrimitiveType<'string'>;
 
-    readonly masteringLuminance?: ActionParam.PrimitiveType<'double'> | null;
+    readonly matrix?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly maxCll?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly outputPrimaries: ActionParam.PrimitiveType<'string'>;
 
-    readonly projectName: ActionParam.PrimitiveType<'string'>;
+    readonly range?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly transferFunction?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -125,7 +149,7 @@ export namespace rejectHdrProject {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Rejects a PQ or HLG project when bounded mastering luminance, MaxCLL, or MaxFALL metadata is incomplete.
+     * Rejects an HDR project when PQ/HLG transfer lacks bounded mastering luminance, MaxCLL, or MaxFALL metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rejectHdrProject.Params,
@@ -140,22 +164,25 @@ export namespace rejectHdrProject {
 }
 
 /**
- * Rejects a PQ or HLG project when bounded mastering luminance, MaxCLL, or MaxFALL metadata is incomplete.
+ * Rejects an HDR project when PQ/HLG transfer lacks bounded mastering luminance, MaxCLL, or MaxFALL metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} configOwnership
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} inputSpace
- * @param {ActionParam.PrimitiveType<"double">} [masteringLuminance]
- * @param {ActionParam.PrimitiveType<"double">} [maxCll]
+ * @param {ActionParam.PrimitiveType<"string">} [matrix]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} outputPrimaries
- * @param {ActionParam.PrimitiveType<"string">} projectName
+ * @param {ActionParam.PrimitiveType<"string">} [range]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [transferFunction]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace rejectHdrProject {
 export interface rejectHdrProject extends ActionDefinition<rejectHdrProject.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rejectHdrProject';
-    description: 'Rejects a PQ or HLG project when bounded mastering luminance, MaxCLL, or MaxFALL metadata is incomplete.';
+    description: 'Rejects an HDR project when PQ/HLG transfer lacks bounded mastering luminance, MaxCLL, or MaxFALL metadata.';
     displayName: 'Reject HDR Project';
     modifiedEntities: {
       HdrProject: {

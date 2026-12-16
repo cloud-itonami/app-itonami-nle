@@ -17,6 +17,7 @@ import type {
 
 export namespace BrowserPreviewSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'canvasMode'
     | 'createdAt'
     | 'egressPermitted'
@@ -24,16 +25,26 @@ export namespace BrowserPreviewSession {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCertified'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resolutionHeight'
+    | 'resolutionWidth'
     | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly project: $SingleLinkAccessor<HdrProject>;
+    readonly hdrProject: $SingleLinkAccessor<HdrProject>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +90,33 @@ export namespace BrowserPreviewSession {
     /**
      *   property status: active
      *
-     *   display name: 'IsCertified'
+     *   display name: 'IsActive'
      */
-    readonly isCertified: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionHeight'
+     */
+    readonly resolutionHeight: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolutionWidth'
+     */
+    readonly resolutionWidth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface BrowserPreviewSession extends $ObjectTypeDefinition {
     strictProps: BrowserPreviewSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BrowserPreviewSession';
-    description: 'A browser-based SDR canvas simulation session that is explicitly not a reference HDR monitor or certified encoder.';
+    description: 'Browser preview session record tracking SDR canvas simulation state; explicitly not a reference HDR monitor or certified encoder.';
     displayName: 'Browser Preview Session';
     icon: {
       type: 'blueprint';
@@ -139,18 +174,24 @@ export interface BrowserPreviewSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      project: $ObjectMetadata.Link<HdrProject, false>;
+      hdrProject: $ObjectMetadata.Link<HdrProject, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +237,33 @@ export interface BrowserPreviewSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCertified'
+       *   display name: 'IsActive'
        */
-      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionHeight'
+       */
+      resolutionHeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolutionWidth'
+       */
+      resolutionWidth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

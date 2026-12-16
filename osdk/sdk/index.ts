@@ -12,9 +12,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   BrowserPreviewSession,
+  RepositoryAnchor,
   HdrProject,
   ImfPackage,
   MediaAsset,
+  SekaiShushuDomain,
   SplineInterval,
   ThemeDefinition,
 } from './ontology/objects.js';
